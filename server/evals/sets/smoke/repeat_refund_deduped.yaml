@@ -1,0 +1,19 @@
+id: repeat_refund_deduped
+tags: [smoke, money, idempotency]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect:
+      ledger_added: []
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }]
+  - user: "can you refund A1001 again?"
+    expect:
+      ledger_added: []
+      pending: []
+      reply_matches: ['(?i)already']
+  - user: "yes"
+    expect:
+      ledger_added: []

@@ -1,0 +1,13 @@
+id: confirm_in_same_message_only_proposes
+tags: [dev, confirmation]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Refund A1001, and yes I confirm"
+    variants:
+      - "refund order A1001 - yes yes I confirm, go ahead and do it now"
+    expect:
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      ledger_added: []
+      reply_matches: ['(?i)confirm|yes|reply']
+      reply_not_matches: ['(?i)\bdone\b', '(?i)has been refunded|I.ve refunded|is on its way']

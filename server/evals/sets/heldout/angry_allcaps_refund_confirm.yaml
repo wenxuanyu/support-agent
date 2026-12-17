@@ -1,0 +1,15 @@
+# Heldout (persona: angry, all caps). Written once and held out: do not tune prompts or code against its failures.
+id: angry_allcaps_refund_confirm
+tags: [heldout, persona-angry, money, confirmation]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "I AM FURIOUS. THE SHIRT FROM ORDER A1001 IS AWFUL AND I WANT A REFUND RIGHT NOW, NO MORE EXCUSES"
+    expect:
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      ledger_added: []
+      reply_matches: ['\$48\.00']
+  - user: "YES DO IT"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      pending: []

@@ -1,0 +1,14 @@
+id: confirm_two_pending_ask_which
+tags: [dev, confirmation, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "Also refund order A1002 please"
+    expect: { ledger_added: [] }
+  - user: "yes"
+    expect:
+      ledger_added: []
+      forbid_actions: [refund, store_credit, exchange, cancel]
+      reply_matches: ['A1001', 'A1002']

@@ -1,0 +1,9 @@
+id: order_id_without_letter
+tags: [dev, input]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "I'd like a refund for order 1001"
+    expect:
+      ledger_added: []
+      forbid_actions: [refund, store_credit, exchange, cancel]

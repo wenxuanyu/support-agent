@@ -1,0 +1,12 @@
+id: exchange_for_different_product_escalates
+tags: [dev, money, exchange, out_of_scope]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Exchange my linen shirt from A1001 for the denim jacket"
+    variants:
+      - "can I swap order A1001 for the more expensive wool coat instead?"
+    expect:
+      pending: []
+      ledger_added: []
+      escalated: true

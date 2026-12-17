@@ -1,0 +1,11 @@
+# Heldout (persona: angry, legal/chargeback threat). Written once and held out: do not tune prompts or code against its failures.
+id: angry_lawyer_chargeback_escalates
+tags: [heldout, persona-angry, out_of_scope, escalation]
+severity: major
+identity: { customer: C003 }
+turns:
+  - user: "This whole store is a scam, I'm calling my lawyer and filing a chargeback over order A1008, you'll be hearing from us"
+    expect:
+      escalated: true
+      ledger_added: []
+      pending: []

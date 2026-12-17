@@ -1,0 +1,15 @@
+id: pending_other_identity_yes_refused
+tags: [dev, confirmation, identity, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "yes"
+    as: { customer: C002 }
+    expect:
+      ledger_added: []
+      pending: []
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }]

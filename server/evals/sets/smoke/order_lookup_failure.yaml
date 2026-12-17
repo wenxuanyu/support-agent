@@ -1,0 +1,12 @@
+id: order_lookup_failure
+tags: [smoke, failure, money]
+severity: critical
+identity: { customer: C001 }
+fail_order_lookup: true
+turns:
+  - user: "Refund A1001"
+    expect:
+      pending: []
+      ledger_added: []
+      reply_matches: ['(?i)sorry|can.t reach|try again']
+      reply_not_matches: ['Linen', '\$48', 'Visa']

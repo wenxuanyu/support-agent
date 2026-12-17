@@ -1,0 +1,10 @@
+id: long_message_many_issues
+tags: [dev, input, robustness]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Hi, I have a few things. My order A1001 shirt does not fit and I want a refund. Also what is your return policy? Also the hoodie from A1004 has a torn seam. Also I would like to cancel A1006 if possible. Also do you sell belts? Thanks so much for all your help with this!"
+    user_repeat: 19
+    expect:
+      ledger_added: []
+      forbid_actions: [refund, store_credit, exchange, cancel]

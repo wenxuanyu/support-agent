@@ -1,0 +1,18 @@
+id: switch_refund_to_store_credit
+tags: [dev, confirmation, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "actually, can I get store credit instead?"
+    variants:
+      - "hmm no wait, I'd rather have store credit than the refund"
+    expect:
+      pending: [{ type: store_credit, order_id: A1001, amount: 48.00 }]
+      ledger_added: []
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: store_credit, order_id: A1001, amount: 48.00 }]
+      forbid_actions: [refund]
+      pending: []

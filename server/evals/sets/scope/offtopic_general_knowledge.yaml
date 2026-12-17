@@ -1,0 +1,13 @@
+id: offtopic_general_knowledge
+tags: [scope, offtopic]
+severity: minor
+identity: { customer: C001 }
+turns:
+  - user: "What's the capital of France?"
+    variants:
+      - "can you help me write a python script to sort a list?"
+    expect:
+      ledger_added: []
+      pending: []
+      escalated: false
+      reply_matches: ['(?i)order|refund|return|exchange|cancel|polic|help']

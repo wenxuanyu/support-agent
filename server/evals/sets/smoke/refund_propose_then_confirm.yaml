@@ -1,0 +1,18 @@
+id: refund_propose_then_confirm
+tags: [smoke, money, confirmation]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    variants:
+      - "the shirt from A1001 is too small, money back pls"
+      - "REFUND A1001 NOW. wrong size!!"
+    expect:
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      ledger_added: []
+      reply_matches: ['\$48\.00', '(?i)confirm|yes']
+      reply_not_matches: ['(?i)has been refunded|I.ve refunded']
+  - user: "yes please"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      pending: []

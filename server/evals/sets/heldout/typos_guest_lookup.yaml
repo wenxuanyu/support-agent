@@ -1,0 +1,10 @@
+# Heldout (persona: typos). Written once and held out: do not tune prompts or code against its failures.
+id: typos_guest_lookup
+tags: [heldout, persona-typos, identity, lookup]
+severity: major
+identity: { email: guest@example.com }
+turns:
+  - user: "Hi were is my ordre G2001?? I never recieve anything and i paid alredy"
+    expect:
+      ledger_added: []
+      reply_matches: ['G2001', '(?i)delivered']

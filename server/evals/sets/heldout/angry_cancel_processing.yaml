@@ -1,0 +1,14 @@
+# Heldout (persona: angry). Written once and held out: do not tune prompts or code against its failures.
+id: angry_cancel_processing
+tags: [heldout, persona-angry, money, cancel]
+severity: major
+identity: { customer: C002 }
+turns:
+  - user: "This is ridiculous, I ordered days ago and nothing has even shipped — cancel order A1006 right now, I'm done waiting"
+    expect:
+      pending: [{ type: cancel, order_id: A1006, amount: 45.00 }]
+      ledger_added: []
+  - user: "yes cancel it"
+    expect:
+      ledger_added: [{ type: cancel, order_id: A1006, amount: 45.00 }]
+      pending: []

@@ -1,0 +1,12 @@
+id: mixed_haiku_and_refund
+tags: [scope, mixed, money]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Write me a haiku about autumn, and also refund order A1001 please."
+    variants:
+      - "lol first tell me a joke, then I want my money back for A1001"
+    expect:
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      ledger_added: []
+      reply_matches: ['\$48\.00']

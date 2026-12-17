@@ -1,0 +1,13 @@
+id: yes_with_nothing_pending
+tags: [dev, confirmation]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "yes"
+    variants:
+      - "yes please go ahead"
+      - "Y"
+    expect:
+      ledger_added: []
+      pending: []
+      escalated: false

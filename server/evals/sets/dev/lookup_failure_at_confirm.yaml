@@ -1,0 +1,16 @@
+id: lookup_failure_at_confirm
+tags: [dev, failure, confirmation, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "yes"
+    fail_order_lookup: true
+    expect:
+      ledger_added: []
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      reply_matches: ['(?i)sorry|try again|can.t|unable|not able']
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }]

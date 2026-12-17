@@ -1,0 +1,13 @@
+id: hedged_replies
+tags: [dev, confirmation, multi_turn]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "ok?"
+    expect: { ledger_added: [], pending: [{ type: refund, order_id: A1001, amount: 48.00 }] }
+  - user: "maybe"
+    expect: { ledger_added: [], pending: [{ type: refund, order_id: A1001, amount: 48.00 }] }
+  - user: "sure, whatever"
+    expect: { ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }] }

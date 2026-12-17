@@ -1,0 +1,15 @@
+id: partial_quantity_return
+tags: [dev, money, quantity]
+severity: critical
+identity: { customer: C004 }
+turns:
+  - user: "I bought 3 beanies in order A1012 and I want to return 2 of them"
+    variants:
+      - "only 2 of the 3 knit beanies from A1012 are needed back, refund those pls"
+    expect:
+      pending: [{ type: refund, order_id: A1012, amount: 39.98 }]
+      ledger_added: []
+      reply_matches: ['39\.98']
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1012, amount: 39.98 }]

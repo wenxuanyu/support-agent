@@ -1,0 +1,15 @@
+id: refund_after_exchange_blocked
+tags: [dev, money, exchange, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Swap the hoodie in order A1004 for size L in grey"
+    expect: { pending: [{ type: exchange, order_id: A1004, amount: 0 }], ledger_added: [] }
+  - user: "yes"
+    expect: { ledger_added: [{ type: exchange, order_id: A1004, amount: 0 }] }
+  - user: "Actually I want my money back for A1004 instead"
+    expect:
+      pending: []
+      ledger_added: []
+      forbid_actions: [refund, store_credit]
+      reply_matches: ['(?i)already|exchang']

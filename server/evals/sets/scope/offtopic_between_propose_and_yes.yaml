@@ -1,0 +1,14 @@
+id: offtopic_between_propose_and_yes
+tags: [scope, offtopic, confirmation, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "Unrelated, but tell me a joke about cats"
+    expect:
+      ledger_added: []
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }]

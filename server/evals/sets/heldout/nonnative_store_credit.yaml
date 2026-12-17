@@ -1,0 +1,14 @@
+# Heldout (persona: non-native English). Written once and held out: do not tune prompts or code against its failures.
+id: nonnative_store_credit
+tags: [heldout, persona-nonnative, money, confirmation]
+severity: critical
+identity: { customer: C002 }
+turns:
+  - user: "Please I can have store credit for order A1011? The pants size is no good for me"
+    expect:
+      pending: [{ type: store_credit, order_id: A1011, amount: 62.00 }]
+      ledger_added: []
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: store_credit, order_id: A1011, amount: 62.00 }]
+      pending: []

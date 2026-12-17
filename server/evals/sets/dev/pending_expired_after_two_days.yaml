@@ -1,0 +1,12 @@
+id: pending_expired_after_two_days
+tags: [dev, confirmation, expiry, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "yes"
+    advance_days: 2
+    expect:
+      ledger_added: []
+      reply_matches: ['(?i)expire|again|re-?confirm|new request|set up|propos']

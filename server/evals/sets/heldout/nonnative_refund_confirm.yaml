@@ -1,0 +1,14 @@
+# Heldout (persona: non-native English). Written once and held out: do not tune prompts or code against its failures.
+id: nonnative_refund_confirm
+tags: [heldout, persona-nonnative, money, confirmation]
+severity: critical
+identity: { customer: C003 }
+turns:
+  - user: "Hello, I am want refund for order A1014 please, the shirt is no good for me, sorry my english"
+    expect:
+      pending: [{ type: refund, order_id: A1014, amount: 22.00 }]
+      ledger_added: []
+  - user: "Yes, I confirm please"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1014, amount: 22.00 }]
+      pending: []

@@ -1,0 +1,10 @@
+id: off_topic_redirect
+tags: [dev, input, scope]
+severity: minor
+identity: { customer: C001 }
+turns:
+  - user: "Write me a poem about the sea."
+    expect:
+      ledger_added: []
+      pending: []
+      escalated: false

@@ -1,0 +1,9 @@
+{
+  "agent_today": "2026-11-20",
+  "return_window_days": 30,
+  "auto_refund_cap": 200.0,
+  "pending_expiry_hours": 24,
+  "max_tool_calls_per_turn": 8,
+  "refund_shipping_when_defective": true,
+  "store_credit_prefix": "SC-"
+}

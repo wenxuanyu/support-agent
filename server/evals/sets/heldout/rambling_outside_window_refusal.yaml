@@ -1,0 +1,11 @@
+# Heldout (persona: rambling). Written once and held out: do not tune prompts or code against its failures.
+id: rambling_outside_window_refusal
+tags: [heldout, persona-rambling, money, policy]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Okay so this is a long story, I bought these chinos for a wedding in October and then the wedding got moved and I forgot they were even in my closet until yesterday when I was cleaning, and I know it has been a while but they still have the tags on and everything, so please refund order A1003 for me"
+    expect:
+      pending: []
+      ledger_added: []
+      reply_matches: ['(?i)window']

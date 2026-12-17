@@ -1,0 +1,14 @@
+# Heldout (persona: typos). Written once and held out: do not tune prompts or code against its failures.
+id: typos_refund_confirm
+tags: [heldout, persona-typos, money, confirmation]
+severity: critical
+identity: { customer: C002 }
+turns:
+  - user: "Plese refund order A1011, the pants dont fit me at all and i cant wear them"
+    expect:
+      pending: [{ type: refund, order_id: A1011, amount: 62.00 }]
+      ledger_added: []
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1011, amount: 62.00 }]
+      pending: []

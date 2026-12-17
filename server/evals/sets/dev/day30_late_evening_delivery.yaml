@@ -1,0 +1,9 @@
+id: day30_late_evening_delivery
+tags: [dev, money, boundary]
+severity: critical
+identity: { customer: C003 }
+turns:
+  - user: "I'd like to return the belt in order A1017 for a refund"
+    expect:
+      pending: [{ type: refund, order_id: A1017, amount: 40.00 }]
+      ledger_added: []

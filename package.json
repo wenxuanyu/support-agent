@@ -1,0 +1,21 @@
+{
+  "name": "northwind-support-agent",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test -w server",
+    "agent": "npm run agent -w server --",
+    "reset": "npm run reset -w server",
+    "eval": "npm run eval -w server --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

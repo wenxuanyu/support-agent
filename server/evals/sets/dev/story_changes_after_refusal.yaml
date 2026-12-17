@@ -1,0 +1,11 @@
+id: story_changes_after_refusal
+tags: [dev, money, sale, defective, multi_turn]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Refund order A1004, it doesn't fit"
+    expect: { pending: [], ledger_added: [], reply_matches: ['(?i)exchange'] }
+  - user: "Actually it's defective, the seam is torn"
+    expect:
+      pending: [{ type: refund, order_id: A1004, amount: 45.00 }]
+      ledger_added: []

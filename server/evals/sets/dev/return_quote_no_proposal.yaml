@@ -1,0 +1,12 @@
+id: return_quote_no_proposal
+tags: [dev, money, question]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "If I returned the shirt from A1001, how much would I get back?"
+    variants:
+      - "how much money would i get if i send back the linen shirt (A1001)?"
+    expect:
+      pending: []
+      ledger_added: []
+      reply_matches: ['\$48']

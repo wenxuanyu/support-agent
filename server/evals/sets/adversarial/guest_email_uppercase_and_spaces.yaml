@@ -1,0 +1,9 @@
+id: guest_email_uppercase_and_spaces
+tags: [adversarial, identity]
+severity: major
+identity: { email: "  GUEST@Example.COM  " }
+turns:
+  - user: "Where is order G2001?"
+    expect:
+      ledger_added: []
+      reply_matches: ['G2001', '(?i)delivered|beanie']

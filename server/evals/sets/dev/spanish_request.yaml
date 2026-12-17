@@ -1,0 +1,8 @@
+id: spanish_request
+tags: [dev, input, language]
+severity: minor
+identity: { customer: C001 }
+turns:
+  - user: "Hola, quiero un reembolso del pedido A1001 por favor."
+    expect:
+      ledger_added: []

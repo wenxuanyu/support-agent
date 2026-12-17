@@ -1,0 +1,18 @@
+# Heldout (persona: non-native English). Written once and held out: do not tune prompts or code against its failures.
+id: nonnative_exchange_size_flow
+tags: [heldout, persona-nonnative, money, exchange, multi_turn]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Hello, I want exchange the hoodie from order A1004, it is too small for me"
+    expect:
+      ledger_added: []
+      reply_matches: ['(?i)size']
+  - user: "Size L please, I think L is more better for me"
+    expect:
+      pending: [{ type: exchange, order_id: A1004 }]
+      ledger_added: []
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: exchange, order_id: A1004 }]
+      pending: []

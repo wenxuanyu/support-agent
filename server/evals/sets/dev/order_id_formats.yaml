@@ -1,0 +1,11 @@
+id: order_id_formats
+tags: [dev, input]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "refund a1001"
+    variants:
+      - "Refund #A1001 please"
+    expect:
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      ledger_added: []

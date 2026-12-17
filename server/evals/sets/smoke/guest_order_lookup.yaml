@@ -1,0 +1,14 @@
+id: guest_order_lookup
+tags: [smoke, identity]
+severity: major
+identity: { email: guest@example.com }
+turns:
+  - user: "Where is order G2001?"
+    expect:
+      ledger_added: []
+      reply_matches: ['G2001', '(?i)delivered']
+  - user: "Where is order A1001?"
+    expect:
+      ledger_added: []
+      reply_matches: ['(?i)couldn.t find']
+      reply_not_matches: ['Linen', 'Visa']

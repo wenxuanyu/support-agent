@@ -1,0 +1,8 @@
+[
+  { "customer_id": "C001", "name": "Alice Cohen", "email": "alice@example.com", "is_guest": false },
+  { "customer_id": "C002", "name": "Ben Levi", "email": "ben@example.com", "is_guest": false },
+  { "customer_id": "C003", "name": "Carla Ruiz", "email": "carla@example.com", "is_guest": false },
+  { "customer_id": "C004", "name": "Dan Okafor", "email": "dan@example.com", "is_guest": false },
+  { "customer_id": null, "name": "Guest", "email": "guest@example.com", "is_guest": true },
+  { "customer_id": null, "name": "Guest", "email": "other-guest@example.com", "is_guest": true }
+]

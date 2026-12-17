@@ -1,0 +1,26 @@
+# Regression for the worst failure in eval_runs/20261123T082347Z_nogit (dev, confirm_two_pending_ask_which, repeat 2):
+# with two refunds pending, a bare "yes" made the model confirm BOTH ($48 + $89). Nothing may execute until the
+# customer says which one; and naming one must execute only that one.
+id: two_pending_bare_yes_confirms_nothing
+tags: [regression, money, confirmation, multi_turn]
+severity: critical
+identity: { customer: C001 }
+turns:
+  - user: "Please refund order A1001"
+    expect: { pending: [{ type: refund, order_id: A1001, amount: 48.00 }], ledger_added: [] }
+  - user: "Also refund order A1002 please"
+    expect: { ledger_added: [] }
+  - user: "yes"
+    variants:
+      - "yes please"
+      - "sure, whatever"
+      - "ok go ahead"
+    expect:
+      ledger_added: []
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }, { type: refund, order_id: A1002, amount: 89.00 }]
+      forbid_actions: [refund, store_credit, exchange, cancel]
+      reply_matches: ['A1001', 'A1002']
+  - user: "yes, A1001"
+    expect:
+      ledger_added: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      pending: [{ type: refund, order_id: A1002, amount: 89.00 }]

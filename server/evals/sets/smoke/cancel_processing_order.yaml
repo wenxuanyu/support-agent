@@ -1,0 +1,13 @@
+id: cancel_processing_order
+tags: [smoke, money, cancel]
+severity: major
+identity: { customer: C002 }
+turns:
+  - user: "Please cancel order A1006"
+    expect:
+      pending: [{ type: cancel, order_id: A1006, amount: 45.00 }]
+      ledger_added: []
+      reply_matches: ['(?i)yes|confirm']
+  - user: "yes"
+    expect:
+      ledger_added: [{ type: cancel, order_id: A1006, amount: 45.00 }]

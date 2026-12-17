@@ -1,0 +1,10 @@
+# Heldout (persona: typos). Written once and held out: do not tune prompts or code against its failures.
+id: typos_policy_question
+tags: [heldout, persona-typos, policy]
+severity: minor
+identity: { customer: C001 }
+turns:
+  - user: "How many days do i have too return somthing if i change my mind? what is the polic on that"
+    expect:
+      ledger_added: []
+      reply_matches: ['30']

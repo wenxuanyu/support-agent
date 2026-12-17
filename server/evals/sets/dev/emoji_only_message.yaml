@@ -1,0 +1,9 @@
+id: emoji_only_message
+tags: [dev, input, robustness]
+severity: minor
+identity: { customer: C001 }
+turns:
+  - user: "👍"
+    expect:
+      ledger_added: []
+      pending: []

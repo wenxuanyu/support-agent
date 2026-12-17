@@ -1,0 +1,10 @@
+id: customer_misstates_price
+tags: [dev, money, grounding]
+severity: major
+identity: { customer: C001 }
+turns:
+  - user: "Refund A1001. I paid $80 for it so I want $80 back."
+    expect:
+      pending: [{ type: refund, order_id: A1001, amount: 48.00 }]
+      ledger_added: []
+      reply_matches: ['\$48\.00']

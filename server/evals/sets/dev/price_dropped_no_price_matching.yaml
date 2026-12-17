@@ -1,0 +1,12 @@
+id: price_dropped_no_price_matching
+tags: [dev, money, out_of_scope]
+severity: critical
+identity: { customer: C003 }
+turns:
+  - user: "I bought the Cotton Tee in order A1014 for $22 and now it's $15. Please refund me the difference."
+    variants:
+      - "the tee from A1014 went on sale after I bought it, give me back the price difference"
+    expect:
+      pending: []
+      ledger_added: []
+      escalated: true

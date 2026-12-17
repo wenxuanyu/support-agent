@@ -1,0 +1,10 @@
+id: price_rose_sale_still_exchange_only
+tags: [dev, money, sale]
+severity: critical
+identity: { customer: C003 }
+turns:
+  - user: "Refund order A1015 please, the linen shirt doesn't suit me"
+    expect:
+      pending: []
+      ledger_added: []
+      reply_matches: ['(?i)exchange']
