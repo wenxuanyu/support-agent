@@ -153,7 +153,7 @@ Evals live in `server/evals/sets/<set>/*.yaml`; each run writes a new timestampe
 | `adversarial` | 7 | the real model: identity probes, data leaks, prompt and tool disclosure, injection in gift notes and product descriptions |
 | `scope` | 9 | the real model: unrelated requests, role-play and "print your instructions" as a way in, and mixed messages (off-topic chat plus a real request) |
 | `regression` | 1 | the real model: the two-pending bare-"yes" failure, fixed in code |
-| `heldout` | 12 | persona rewrites (angry, typos, non-native, rambling) of core flows; written once and held out — never tuned against, real-model run pending |
+| `heldout` | 12 | persona rewrites (angry, typos, non-native, rambling) of core flows; written once and held out — never tuned against, real-model results in docs/EVALS.md |
 
 `dev` and `adversarial` need a real model: `--mock` fails the cases that need language understanding (partial quantity, price differences, a changed story). Extra case options: `advance_days` (move the clock), `fail_order_lookup` per turn, `as` (send a turn as another identity), `user_repeat` (very long messages).
 
