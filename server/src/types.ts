@@ -35,6 +35,8 @@ export interface LedgerEntry {
   action_id: string; idempotency_key: string; type: LedgerType; order_id: string;
   line_ids: number[]; amount: number; status: 'completed'; created_at: string;
   code?: string; // store-credit code, SC-xxxx
+  pending_id?: string; // the pending action that produced this entry (repeat confirms find it)
+  confirmed_by?: string; // identityKey() of the confirmer; a repeat confirm must match it
 }
 
 export interface PendingAction {

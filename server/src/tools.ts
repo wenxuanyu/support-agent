@@ -226,7 +226,14 @@ export const tools = {
       }
       const key = identityKey(ctx.identity);
       const p = ctx.store.read().pending.find((x) => x.pending_id === pending_id && identityKey(x.identity) === key);
-      if (!p) return fail('NOT_FOUND', 'No such pending action.');
+      if (!p) {
+        // Already executed (possibly by a simultaneous confirm that won the race and
+        // removed the pending action): a repeat confirm returns the original entry.
+        // Bound to the same identity, so guessing a pending_id leaks nothing.
+        const done = ctx.store.read().ledger.find((e) => e.pending_id === pending_id && e.confirmed_by === key);
+        if (done) return { status: 'duplicate', action: done };
+        return fail('NOT_FOUND', 'No such pending action.');
+      }
       if (p.proposed_turn >= ctx.turn) return fail('CONFIRMATION_REQUIRED', 'The customer must confirm in a later turn than the proposal.');
       if (Date.parse(ctx.now) > Date.parse(p.expires_at)) {
         ctx.store.update((s) => removePending(s, p.pending_id));
@@ -241,7 +248,13 @@ export const tools = {
       let amount = 0; let virtual = pc.ledger;
       for (const lineId of p.line_ids) {
         const e = checkEligibility({ ...pc, ledger: virtual }, { order_id: p.order_id, line_id: lineId, action: p.type, defective: p.details.defective === 'true', quantity: p.details.quantity ? Number(p.details.quantity) : undefined });
-        if (!e.allowed) { ctx.store.update((s) => removePending(s, p.pending_id)); return fail('POLICY_DENIED', `No longer allowed: ${e.reason_code}`); }
+        if (!e.allowed) {
+          // A simultaneous confirm may have executed it between our reads: that is a
+          // duplicate, not a policy denial (eligibility now says already_refunded etc.).
+          const done = ctx.store.read().ledger.find((x) => x.idempotency_key === idempotencyKey(p.type, p.order_id, p.line_ids));
+          if (done) return { status: 'duplicate', action: done };
+          ctx.store.update((s) => removePending(s, p.pending_id)); return fail('POLICY_DENIED', `No longer allowed: ${e.reason_code}`);
+        }
         amount += e.amount;
         virtual = [...virtual, { action_id: 'virtual', idempotency_key: 'v', type: p.type, order_id: p.order_id, line_ids: [lineId], amount: e.amount, status: 'completed', created_at: ctx.now }];
       }
@@ -249,7 +262,7 @@ export const tools = {
 
       const res = ctx.store.update((s) => {
         removePending(s, p.pending_id);
-        return appendLedger(s, { type: p.type, order_id: p.order_id, line_ids: p.line_ids, amount: p.amount, now: ctx.now });
+        return appendLedger(s, { type: p.type, order_id: p.order_id, line_ids: p.line_ids, amount: p.amount, now: ctx.now, pending_id: p.pending_id, confirmed_by: key });
       });
       confirmedThisTurn.set(ctx, 1);
       return { status: res.duplicate ? 'duplicate' : 'completed', action: res.entry, details: p.details };

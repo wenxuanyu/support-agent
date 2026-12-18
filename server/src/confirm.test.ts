@@ -107,3 +107,23 @@ describe('layer 2: one customer message confirms at most one action (enforced in
     expect(executeTool(ctx, 'confirm_action', { pending_id: 'P-9998' })).toMatchObject({ ok: false, error: { code: 'NOT_FOUND' } }); // not ONE_CONFIRMATION_PER_TURN
   });
 });
+
+describe('repeat confirm is idempotent, even after the pending action is gone', () => {
+  it('confirming the same pending_id again returns duplicate, not NOT_FOUND; another identity gets NOT_FOUND', async () => {
+    const store = fresh();
+    await say(store, 'refund A1001');
+    const pendingId = store.read().pending[0]!.pending_id;
+    await say(store, 'yes');
+    expect(refunds(store)).toHaveLength(1);
+    expect(store.read().pending).toHaveLength(0); // winner removed it — the race loser's view
+
+    const ctx: ToolContext = { store, identity: C001, turn: 5, now: NOW, failure: { mode: 'off' } };
+    expect(executeTool(ctx, 'confirm_action', { pending_id: pendingId }))
+      .toMatchObject({ ok: true, data: { status: 'duplicate', action: { order_id: 'A1001', amount: 48 } } });
+    expect(refunds(store)).toHaveLength(1); // still exactly one refund
+
+    const other: ToolContext = { store, identity: { kind: 'customer', customer_id: 'C002' }, turn: 5, now: NOW, failure: { mode: 'off' } };
+    expect(executeTool(other, 'confirm_action', { pending_id: pendingId }))
+      .toMatchObject({ ok: false, error: { code: 'NOT_FOUND' } }); // guessing an id leaks nothing
+  });
+});

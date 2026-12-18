@@ -145,7 +145,7 @@ export function removePending(s: State, pendingId: string): void {
 
 /** Append to the ledger once per idempotency key; a repeat returns the original entry. */
 export function appendLedger(
-  s: State, e: { type: ActionType; order_id: string; line_ids: number[]; amount: number; now: string },
+  s: State, e: { type: ActionType; order_id: string; line_ids: number[]; amount: number; now: string; pending_id?: string; confirmed_by?: string },
 ): { entry: LedgerEntry; duplicate: boolean } {
   const key = idempotencyKey(e.type, e.order_id, e.line_ids);
   const existing = s.ledger.find((x) => x.idempotency_key === key);
@@ -154,6 +154,7 @@ export function appendLedger(
     action_id: `R-${String(s.ledger.length).padStart(4, '0')}`,
     idempotency_key: key, type: e.type, order_id: e.order_id, line_ids: e.line_ids,
     amount: e.amount, status: 'completed', created_at: e.now,
+    pending_id: e.pending_id, confirmed_by: e.confirmed_by,
   };
   if (e.type === 'store_credit') {
     s.counters.credit += 1;
